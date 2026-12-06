@@ -1,0 +1,18 @@
+services:
+  emby:
+    build: .
+    image: emby-railway:latest
+    container_name: emby
+    environment:
+      UID: "2"
+      GID: "2"
+      GIDLIST: "2"
+    ports:
+      - "8096:8096"
+    volumes:
+      - emby-config:/config
+      - ./media:/mnt/share1:ro
+    restart: unless-stopped
+
+volumes:
+  emby-config:
